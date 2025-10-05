@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosewood — The Disappearance of Sarah Willoughby</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4f6;
+  --card:#ffffff;
+  --accent:#c0392b;
+  --muted:#6b6b6b;
+  --shadow:0 6px 18px rgba(16,24,40,0.08);
+  --radius:14px;
+  --maxw:1200px;
+}
+*{box-sizing:border-box}
+body{font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial; background:var(--bg); color:#1f1f1f; margin:0; padding:20px;}
+.wrap{width:100%; max-width:var(--maxw); margin:auto}
+.card{background:var(--card); padding:18px; border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:20px;}
+h2{margin-top:0}
+.evidence-list, .suspects, .witness-list, .news-list{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:15px;}
+.evidence, .suspect, .news-item{background:#fbfbfb; border-radius:10px; padding:10px; display:flex; flex-direction:column; align-items:center;}
+.evidence img, .suspect img, .news-item img{width:100%; max-width:200px; border-radius:10px; margin-bottom:8px; cursor:pointer;}
+textarea{width:100%; min-height:140px; border-radius:10px; padding:12px; border:1px solid #e6e6e6; font-size:15px; margin-bottom:10px}
+.btn{display:inline-block; padding:10px 14px; border-radius:8px; background:#222; color:#fff; border:none; cursor:pointer; font-weight:600; margin-right:5px}
+footer{margin-top:20px; text-align:center; color:var(--muted); font-size:13px}
+.quiz .choices{display:flex; gap:10px; margin-top:10px; flex-wrap:wrap}
+.choice{padding:10px 15px; border-radius:8px; border:1px solid #e5e5e5; cursor:pointer; background:#fff}
+.choice:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.modal {display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.8);}
+.modal-content {margin:10% auto; display:block; width:90%; max-width:800px; border-radius:10px;}
+.close {position:absolute; top:20px; right:35px; color:#fff; font-size:40px; font-weight:bold; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="card">
+<h1>The Disappearance of <strong>Sarah Willoughby</strong></h1>
+<p>Rosewood Park PD &middot; Lead: Det. L. Harper | Date Opened: September 17, 2025</p>
+</div>
+
+<div class="card">
+<h2>Victim Information</h2>
+<img src="assets/Sarah_Portrait.jpg" alt="Sarah Willoughby">
+<p><strong>Name:</strong> Sarah Willoughby</p>
+<p><strong>Age:</strong> 17</p>
+<p>Sarah was an outgoing and creative high school student, active in the drama club and working part-time as a library assistant. She enjoyed social media, photography, and spending time with close friends. Teachers and classmates describe her as responsible, friendly, and often curious about mysteries.</p>
+</div>
+
+<div class="card">
+<h2>Evidence Files</h2>
+<div class="evidence-list">
+<div class="evidence">
+<img src="assets/E1_Journal.jpg" alt="Diary" onclick="openModal('assets/E1_Journal.jpg')">
+<h4>Evidence 1: Diary</h4>
+<p>Handwritten entries describing secret meetings and feelings of being watched.</p>
+<button class="btn" onclick="openModal('assets/E1_Journal.jpg')">View</button>
+</div>
+<div class="evidence">
+<img src="assets/E2_Camera.jpg" alt="Security Camera" onclick="openModal('assets/E2_Camera.jpg')">
+<h4>Evidence 2: Security Camera Still</h4>
+<p>Grainy footage of a hooded figure near Rosemary Park.</p>
+<button class="btn" onclick="openModal('assets/E2_Camera.jpg')">View</button>
+</div>
+<div class="evidence">
+<img src="assets/E3_Phone.jpg" alt="Dropped Phone" onclick="openModal('assets/E3_Phone.jpg')">
+<h4>Evidence 3: Dropped Phone</h4>
+<p>Messages between Sarah and unknown number ending abruptly at 5:37 PM.</p>
+<button class="btn" onclick="openModal('assets/E3_Phone.jpg')">View</button>
+</div>
+<div class="evidence">
+<img src="assets/E4_Social.jpg" alt="Social Media" onclick="openModal('assets/E4_Social.jpg')">
+<h4>Evidence 4: Social Media Post</h4>
+<p>Photo of Sarah at the park with a blurred figure behind her.</p>
+<button class="btn" onclick="openModal('assets/E4_Social.jpg')">View</button>
+</div>
+<div class="evidence">
+<img src="assets/E5_Earring.jpg" alt="Earring" onclick="openModal('assets/E5_Earring.jpg')">
+<h4>Evidence 5: Dropped Earring</h4>
+<p>Single silver earring found near eastern entrance.</p>
+<button class="btn" onclick="openModal('assets/E5_Earring.jpg')">View</button>
+</div>
+<div class="evidence">
+<img src="assets/E6_911.jpg" alt="911 Call" onclick="openModal('assets/E6_911.jpg')">
+<h4>Evidence 6: 911 Call Transcript</h4>
+<p>Partial transcript of a call reporting a girl screaming near Rosemary Park at 6:12 PM.</p>
+<button class="btn" onclick="openModal('assets/E6_911.jpg')">View</button>
+</div>
+</div>
+</div>
+
+<!-- Modal for viewing evidence -->
+<div id="modal" class="modal">
+<span class="close" onclick="closeModal()">&times;</span>
+<img class="modal-content" id="modal-img">
+</div>
+
+<div class="card">
+<h2>Witness Statements</h2>
+<div class="witness-list">
+<p>1. I saw her leaving school around 5 PM — Classmate</p>
+<p>2. Sarah mentioned meeting someone at Rosemary Park — Friend</p>
+<p>3. Heard a scream near the park around 6 PM — Neighbor</p>
+<p>4. Saw a person running from park carrying a bag — Jogger</p>
+<p>5. Posted something strange on social media then deleted it — Classmate</p>
+<p>6. Found Sarah's dropped phone near eastern entrance — Park caretaker</p>
+</div>
+</div>
+
+<div class="card">
+<h2>Suspects</h2>
+<div class="suspects">
+<div class="suspect"><img src="assets/Suspect1.jpg" alt="Emily Harper"><p><strong>Emily Harper, 17</strong> — Classmate, argued about a boy, seen at park</p></div>
+<div class="suspect"><img src="assets/Suspect2.jpg" alt="Jake Thompson"><p><strong>Jake Thompson, 18</strong> — Neighbor, often near park, minor disputes with Sarah</p></div>
+<div class="suspect"><img src="assets/Suspect3.jpg" alt="Karen Mills"><p><strong>Karen Mills, 40</strong> — Local shopkeeper, timeline inconsistent</p></div>
+<div class="suspect"><img src="assets/Suspect4.jpg" alt="Unknown Male"><p><strong>Unknown Male</strong> — Spotted in security footage/social media</p></div>
+<div class="suspect"><img src="assets/Suspect5.jpg" alt="Ethan Clarke"><p><strong>Ethan Clarke, 22</strong> — Local delivery worker, occasionally seen around Rosemary Park. His connection to Sarah is not clear, but some minor sightings suggest he might have been in the park that evening.</p></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Newspaper Snippet</h2>
+<div class="news-list">
+<div class="news-item">
+<h4>Morning Star Gazette</h4>
+<p>Headline: “Teenager Sarah Willoughby Missing in Rosewood”</p>
+<p>Authorities are investigating Rosemary Park, where evidence including a dropped smartphone, diary, and earring were found. Residents are concerned about unusual activity in the park. Witnesses report seeing several people near the eastern benches that evening. Police urge anyone with information to come forward. Community vigils are being organized tonight in hope of finding Sarah safe.</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Detective's Notepad</h2>
+<textarea id="notes" placeholder="Write your theories, suspects, and connections here..."></textarea>
+<button class="btn" onclick="saveNotes()">Save Notes</button>
+</div>
+
+<div class="card">
+<h2>Case Quiz</h2>
+<p>Which piece of evidence revealed the key clue about the suspect’s location?</p>
+<div class="quiz">
+<button class="choice" onclick="checkAnswer('E3')">Evidence 3 - Dropped Phone</button>
+<button class="choice" onclick="checkAnswer('E4')">Evidence 4 - Social Media Post</button>
+<button class="choice" onclick="checkAnswer('E2')">Evidence 2 - Security Footage</button>
+<p id="quizResult" style="margin-top:10px"></p>
+</div>
+</div>
+
+<div class="card">
+<h2>Answer Sheet</h2>
+<p><a href="file:///C:/Users/ssobh/Documents/SarahCaseFile/answers.html" target="_blank">Click here to view the official answers</a></p>
+</div>
+
+<div class="card">
+<h2>Feedback Quiz</h2>
+<p>Did you enjoy this mystery and do you want another one?</p>
+<div class="quiz">
+<div class="choices">
+<div class="choice" onclick="alert('Thank you! We will create another mystery soon!')">Yes</div>
+<div class="choice" onclick="alert('Thank you for your feedback!')">No</div>
+</div>
+</div>
+</div>
+
+<footer>Made by Somaye Sobhani. Inspired by the unsolved case files.</footer>
+</div>
+
+<script>
+function saveNotes(){
+  const n=document.getElementById('notes').value;
+  localStorage.setItem('detectiveNotes',n);
+  alert('Notes saved!');
+}
+window.onload=()=>{
+  document.getElementById('notes').value=localStorage.getItem('detectiveNotes')||'';
+};
+function checkAnswer(a){
+ const r=document.getElementById('quizResult');
+ if(a==='E3'){r.textContent='🎉 Correct! The dropped phone held the vital clue.'}else{r.textContent='❌ Not quite, try again!'}
+}
+function openModal(src){
+  document.getElementById('modal').style.display='block';
+  document.getElementById('modal-img').src=src;
+}
+function closeModal(){
+  document.getElementById('modal').style.display='none';
+}
+</script>
+</body>
+</html>
